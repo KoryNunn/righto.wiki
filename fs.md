@@ -1,6 +1,9 @@
 Via [#19](https://github.com/KoryNunn/righto/issues/19)
 
-Write a file with promises:
+Write a file
+
+## Promises:
+
 ```javascript
 function writeFile(path, file) {
     return new Promise((resolve, reject) => {
@@ -19,7 +22,8 @@ writeFile('./path.ext', 'someFile')
     .catch(error => console.log(error));
 ```
 
-Write a file with righto:
+## Righto:
+
 ```javascript
 var written = righto(fs.writeFile, './path.ext', file);
 
