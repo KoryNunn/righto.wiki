@@ -1,4 +1,4 @@
-Via #19
+Via [#19](https://github.com/KoryNunn/righto/issues/19)
 
 Write a file with promises:
 ```javascript
