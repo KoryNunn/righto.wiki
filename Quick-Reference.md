@@ -75,7 +75,7 @@ secondResult(console.log): // "null, 'b'" (no error, result: 'b')
 ```
 
 ### righto.fail(rejectionValue):
-Creates a rejected eventual, useful in .get()'s: `eventual.get(value => value || righto.fail('Not found!')`
+Creates a rejected eventual, useful in .get()'s: `eventual.get(value => value || righto.fail('Not found!'))`
 ### righto.surely(eventual):
 resolve an array of [error?, result?] that will be either [error] OR [null, result]
 
