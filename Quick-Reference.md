@@ -7,7 +7,9 @@ An eventuals implementation (like a promise but different in [important ways](ht
 # Why?
 
 righto works with both promises AND plain old callbacks (err-backs)
+
 righto DOES NOT CATCH THROWN ERRORS
+
 righto lazily evaluates
 
 # How?
