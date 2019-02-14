@@ -32,26 +32,39 @@ If *any* argument rejects, the whole eventual is rejected.
 
 # Quick Reference:
 
-Creating Eventuals:
-## err-backs: `var rightoEventual = righto(errBack, arguments...)`
-## Promises: `var rightoEventual = righto.from(promise)`
-## Synchronous functions: righto.sync(): `var object = righto.sync(JSON.parse, eventualJSON)`
-## Ensure something is a rightoEventual: `var rightoEventual = righto.from(anything)`
-## Create a lazy eventual from a promise constructor: `var eventual = righto.sync(createPromise, args...)`
+## Creating Eventuals:
+### err-backs:
+`var rightoEventual = righto(errBack, arguments...)`
+### Promises:
+`var rightoEventual = righto.from(promise)`
+### Synchronous functions:
+righto.sync(): `var object = righto.sync(JSON.parse, eventualJSON)`
+### Ensure something is a rightoEventual:
+`var rightoEventual = righto.from(anything)`
+### Create a lazy eventual from a promise constructor:
+`var eventual = righto.sync(createPromise, args...)`
 
-Basically Promise.then:
-## eventual.get('string'): `var bar = eventualFoo.get('bar')` async version of `var bar = foo['bar']`
-## eventual.get(function(){ ... }): `var object = eventualJSON.get(JSON.parse)` you can return an eventual here too.
+##Basically Promise.then:
+### eventual.get('string'):
+`var bar = eventualFoo.get('bar')` async version of `var bar = foo['bar']`
+### eventual.get(function(){ ... }):
+`var object = eventualJSON.get(JSON.parse)` you can return an eventual here too.
 
-Common Helper Methods:
-## righto.all(any...): Same as promise.all(), `var allInAnArray = righto.all(args...)`
-## righto.after(eventuals...): `var result = righto(fs.readFile, fileName, 'utf8', righto.after(something))`
-## righto.resolve(object): Righto.all for objects: `var resolvedObject = righto.resolve({ foo: eventualFoo })`
-## righto.handle(eventual, handler): Recover from, or change errors produced by an eventual: `var handled = righto.handle(failingEventual, (error, done) => done(null, 'Default value')`
-## righto.mate(any...): mate eventuals together: `result = righto.mate(a, b, c); result(function(error, a, b, c){ ... })`
+## Common Helper Methods:
+### righto.all(any...):
+Same as promise.all(), `var allInAnArray = righto.all(args...)`
+### righto.after(eventuals...):
+`var result = righto(fs.readFile, fileName, 'utf8', righto.after(something))`
+### righto.resolve(object):
+Righto.all for objects: `var resolvedObject = righto.resolve({ foo: eventualFoo })`
+### righto.handle(eventual, handler):
+Recover from, or change errors produced by an eventual: `var handled = righto.handle(failingEventual, (error, done) => done(null, 'Default value')`
+### righto.mate(any...):
+mate eventuals together: `result = righto.mate(a, b, c); result(function(error, a, b, c){ ... })`
 
-Less Common Helper Methods:
-## righto.take(eventual, argIndicesToTake...): if an eventual resolves multiple values, take the ones you want: 
+## Less Common Helper Methods:
+### righto.take(eventual, argIndicesToTake...):
+if an eventual resolves multiple values, take the ones you want: 
 ```
 function resolveTwoValues(callback){
     callback(null, 'a', 'b');
@@ -61,13 +74,15 @@ var secondResult = righto.take(eventual, 1) // 0 indexed arguments
 secondResult(console.log): // "null, 'b'" (no error, result: 'b')
 ```
 
-## righto.fail(rejectionValue): Creates a rejected eventual, useful in .get()'s: `eventual.get(value => value || righto.fail('Not found!')`
-## righto.surely(eventual): resolve an array of [error?, result?] that will be either [error] OR [null, result]
+### righto.fail(rejectionValue):
+Creates a rejected eventual, useful in .get()'s: `eventual.get(value => value || righto.fail('Not found!')`
+### righto.surely(eventual):
+resolve an array of [error?, result?] that will be either [error] OR [null, result]
 
 
 # Examples:
 
-## Load a file, then use it's contents to load a second file:
+### Load a file, then use it's contents to load a second file:
 Assume file1 contains the text `file2.txt`
 
  - eventuals from err-backs (fs.readFile)
